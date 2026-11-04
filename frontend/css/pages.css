@@ -1,0 +1,389 @@
+.hero {
+    padding: 80px 0;
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero__label {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 32px;
+}
+
+.hero__buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.stat {
+    text-align: center;
+    padding: 28px 16px;
+    border-radius: 16px;
+    background: var(--bg);
+}
+
+.stat__value {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.stat__label {
+    color: var(--muted);
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.member {
+    text-align: center;
+}
+
+.member img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 14px;
+}
+
+.member h4 {
+    font-size: 17px;
+}
+
+.member span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.timeline {
+    list-style: none;
+    border-left: 3px solid var(--primary-soft);
+    padding-left: 28px;
+}
+
+.timeline li {
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 6px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.timeline b {
+    color: var(--primary);
+    display: block;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.contact-list .card__icon {
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+.contact-list span {
+    color: var(--muted);
+    display: block;
+}
+
+.gallery-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.gallery-toolbar p {
+    color: var(--muted);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.gallery__item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.gallery__item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.gallery__image {
+    display: block;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    background: var(--primary-soft);
+}
+
+.gallery__body {
+    padding: 16px 18px 18px;
+}
+
+.gallery__body h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.gallery__meta {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 0;
+}
+
+.photo {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.photo__info h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.photo__info p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.profile {
+    text-align: center;
+}
+
+.profile__avatar {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 34px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mt-32 {
+    margin-top: 32px;
+}
+
+.prices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.price {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+}
+
+.price--featured {
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.price--featured::before {
+    content: "Популярный";
+    position: absolute;
+    top: -14px;
+    left: 28px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.price h3 {
+    font-size: 22px;
+}
+
+.price__value {
+    font-size: 40px;
+    font-weight: 800;
+    margin: 12px 0 4px;
+}
+
+.price__value small {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.price ul {
+    list-style: none;
+    margin: 18px 0 26px;
+    flex: 1;
+}
+
+.price li {
+    padding: 6px 0;
+    color: var(--muted);
+}
+
+.price li::before {
+    content: "✓ ";
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.schedule td:first-child {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.schedule__class {
+    display: block;
+    font-weight: 600;
+}
+
+.schedule__trainer {
+    color: var(--muted);
+    font-size: 13px;
+}

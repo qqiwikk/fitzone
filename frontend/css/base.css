@@ -1,0 +1,79 @@
+:root,
+[data-theme="light"] {
+    --primary: #f04e23;
+    --primary-dark: #1c1b2e;
+    --primary-soft: #ffece5;
+    --accent: #ffc94d;
+    --bg: #f8f6f4;
+    --text: #1f1d2b;
+    --muted: #6b6676;
+    --card: #ffffff;
+    --border: #ebe4df;
+    --input-bg: #ffffff;
+    --success-bg: #e6f8ee;
+    --success-text: #17663a;
+    --error-bg: #fdeaea;
+    --error-text: #a12626;
+    --shadow: 0 14px 30px rgba(29, 42, 77, .08);
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --primary: #ff7a52;
+    --primary-dark: #0c0b16;
+    --primary-soft: #3a2018;
+    --accent: #ffc94d;
+    --bg: #111017;
+    --text: #ece9f2;
+    --muted: #a5a0b0;
+    --card: #1a1922;
+    --border: #2c2a36;
+    --input-bg: #14131b;
+    --success-bg: #12301f;
+    --success-text: #7be0a5;
+    --error-bg: #3a1717;
+    --error-text: #ff9b9b;
+    --shadow: 0 14px 30px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color .25s, color .25s;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
