@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — FitZone</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="contacts">
+    <div data-include="header"></div>
+
+    <main>
+        <div class="container" id="flash"></div>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Контакты</h1>
+                <p>Запишитесь на бесплатную пробную тренировку или задайте вопрос.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container contacts-grid">
+                <ul class="contact-list">
+                    <li><div class="card__icon">📍</div><div><b>Адрес</b><span>г. Минск, ул. Спортивная, 12</span></div></li>
+                    <li><div class="card__icon">📞</div><div><b>Телефон</b><span>+375 (29) 123-45-67</span></div></li>
+                    <li><div class="card__icon">✉️</div><div><b>E-mail</b><span>hello@fitzone.by</span></div></li>
+                    <li><div class="card__icon">🕒</div><div><b>Часы работы</b><span>Пн–Пт 6:30–23:00, Сб–Вс 8:00–22:00</span></div></li>
+                </ul>
+
+                <div class="form-card">
+                    <h2>Заявка</h2>
+                    <p class="form-card__hint">Поля со звёздочкой обязательны. Ответим в течение рабочего дня.</p>
+
+                    <div id="form-alert"></div>
+
+                    <form id="feedback-form" novalidate>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name" class="field__label">Имя *</label>
+                                <input id="name" name="name" type="text" class="field__input" maxlength="80" autocomplete="name">
+                            </div>
+                            <div class="field">
+                                <label for="phone" class="field__label">Телефон</label>
+                                <input id="phone" name="phone" type="tel" class="field__input" placeholder="+375 29 123-45-67" autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="email" class="field__label">E-mail *</label>
+                            <input id="email" name="email" type="email" class="field__input" autocomplete="email">
+                        </div>
+
+                        <div class="field">
+                            <label for="subject" class="field__label">Тема *</label>
+                            <select id="subject" name="subject" class="field__input">
+                                <option value="">— выберите —</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="message" class="field__label">Сообщение *</label>
+                            <textarea id="message" name="message" class="field__input" maxlength="2000"
+                                      placeholder="Например: хочу попробовать бокс, удобно по вечерам"></textarea>
+                        </div>
+                        <span class="field__counter" id="message-counter"></span>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="agreement" value="1">
+                            <span>Согласен на обработку персональных данных</span>
+                        </label>
+
+                        <button type="submit" class="btn btn--primary btn--block">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer"></div>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/contacts.js"></script>
+</body>
+</html>

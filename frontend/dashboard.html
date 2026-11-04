@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — FitZone</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="dashboard">
+    <div data-include="header"></div>
+
+    <main>
+        <div class="container" id="flash"></div>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Личный кабинет</h1>
+                <p>Ваши заявки и фотографии.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container dashboard">
+                <aside class="form-card profile">
+                    <div class="profile__avatar" id="avatar"></div>
+                    <h2 id="profile-name"></h2>
+                    <p id="profile-email"></p>
+                    <p id="profile-since"></p>
+
+                    <div class="mt-32">
+                        <a href="contacts.html" class="btn btn--primary btn--block">Новая заявка</a>
+                    </div>
+                    <div class="mt-32">
+                        <a href="upload.html" class="btn btn--outline btn--block">Добавить фото</a>
+                    </div>
+                </aside>
+
+                <div>
+                    <div class="form-card">
+                        <h2>Мои заявки</h2>
+                        <div id="messages"><p class="loading">Загрузка…</p></div>
+                        <div id="messages-pagination"></div>
+                    </div>
+
+                    <div class="form-card mt-32">
+                        <h2>Мои фото</h2>
+                        <div id="photos"><p class="loading">Загрузка…</p></div>
+                        <div id="photos-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer"></div>
+
+    <template id="messages-table">
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>Дата</th><th>Тема</th><th>Сообщение</th><th>Статус</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </template>
+
+    <template id="message-row">
+        <tr>
+            <td data-field="date"></td>
+            <td data-field="subject"></td>
+            <td data-field="message"></td>
+            <td><span class="badge" data-field="status"></span></td>
+        </tr>
+    </template>
+
+    <template id="photo-card">
+        <article class="gallery__item">
+            <img class="gallery__image" data-field="image" alt="" loading="lazy">
+            <div class="gallery__body">
+                <h3><a data-field="link"><span data-field="title"></span></a></h3>
+                <span class="gallery__meta" data-field="meta"></span>
+            </div>
+        </article>
+    </template>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>
