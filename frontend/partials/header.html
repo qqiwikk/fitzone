@@ -1,0 +1,32 @@
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Логотип">
+            <span>FitZone</span>
+        </a>
+
+        <nav class="nav" id="nav">
+            <a href="index.html" data-nav="home">Главная</a>
+            <a href="about.html" data-nav="about">О клубе</a>
+            <a href="prices.html" data-nav="prices">Абонементы</a>
+            <a href="schedule.html" data-nav="schedule">Расписание</a>
+            <a href="gallery.html" data-nav="gallery">Галерея</a>
+            <a href="contacts.html" data-nav="contacts">Контакты</a>
+        </nav>
+
+        <div class="header__actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Переключить тему">
+                <span class="theme-toggle__icon theme-toggle__icon--light">☀️</span>
+                <span class="theme-toggle__icon theme-toggle__icon--dark">🌙</span>
+            </button>
+
+            <a href="dashboard.html" class="btn btn--outline btn--sm" data-auth="user" data-user-name hidden>Кабинет</a>
+            <button type="button" class="btn btn--primary btn--sm" id="logout" data-auth="user" hidden>Выйти</button>
+
+            <a href="login.html" class="btn btn--outline btn--sm" data-auth="guest">Войти</a>
+            <a href="register.html" class="btn btn--primary btn--sm" data-auth="guest">Регистрация</a>
+
+            <button type="button" class="burger" id="burger" aria-label="Меню">☰</button>
+        </div>
+    </div>
+</header>

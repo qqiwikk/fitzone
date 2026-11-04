@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — FitZone</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="home">
+    <div data-include="header"></div>
+
+    <main>
+        <div class="container" id="flash"></div>
+
+        <section class="hero">
+            <div class="container hero__inner">
+                <div class="hero__text">
+                    <span class="hero__label">Фитнес-клуб в центре Минска</span>
+                    <h1>Тренируйся <span>с удовольствием</span> — результат не заставит ждать</h1>
+                    <p>
+                        Тренажёрный зал, бассейн, единоборства и более 40 групповых занятий в неделю.
+                        Первая тренировка — бесплатно.
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="contacts.html" class="btn btn--primary">Записаться на пробную</a>
+                        <a href="prices.html" class="btn btn--outline">Абонементы</a>
+                    </div>
+                </div>
+                <div class="hero__image">
+                    <img src="images/hero.svg" alt="Спортсмен со штангой">
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--white">
+            <div class="container stats">
+                <div class="stat"><div class="stat__value">2 000 м²</div><div class="stat__label">площадь клуба</div></div>
+                <div class="stat"><div class="stat__value">25</div><div class="stat__label">тренеров</div></div>
+                <div class="stat"><div class="stat__value">40+</div><div class="stat__label">занятий в неделю</div></div>
+                <div class="stat"><div class="stat__value">3 500</div><div class="stat__label">участников клуба</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section__title">Направления</h2>
+                <p class="section__subtitle">
+                    Подберём нагрузку под любую цель: похудеть, набрать форму или подготовиться к соревнованиям.
+                </p>
+                <div class="cards">
+                    <div class="card"><div class="card__icon">🏋️</div><h3>Тренажёрный зал</h3><p>Свободные веса, силовые тренажёры и функциональная зона.</p></div>
+                    <div class="card"><div class="card__icon">🧘</div><h3>Групповые программы</h3><p>Йога, пилатес, сайкл, HIIT и танцевальные классы.</p></div>
+                    <div class="card"><div class="card__icon">🥊</div><h3>Единоборства</h3><p>Бокс и кикбоксинг для новичков и спортсменов.</p></div>
+                    <div class="card"><div class="card__icon">🏊</div><h3>Бассейн</h3><p>25 метров, 6 дорожек, аквааэробика и обучение плаванию.</p></div>
+                    <div class="card"><div class="card__icon">🧑‍🏫</div><h3>Персональные тренировки</h3><p>Программа под вашу цель и контроль техники.</p></div>
+                    <div class="card"><div class="card__icon">🥗</div><h3>Нутрициология</h3><p>Консультации по питанию и составление рациона.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--white" id="latest" hidden>
+            <div class="container">
+                <h2 class="section__title">Жизнь клуба</h2>
+                <p class="section__subtitle">Свежие фотографии из галереи.</p>
+                <div class="gallery" id="latest-photos"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="cta">
+                    <h2>Первая тренировка — бесплатно</h2>
+                    <p>Оставьте заявку, и администратор подберёт удобное время.</p>
+                    <a href="contacts.html" class="btn btn--primary">Оставить заявку</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer"></div>
+
+    <template id="photo-card">
+        <article class="gallery__item">
+            <img class="gallery__image" data-field="image" alt="" loading="lazy">
+            <div class="gallery__body">
+                <h3><a data-field="link"><span data-field="title"></span></a></h3>
+                <span class="gallery__meta" data-field="meta"></span>
+            </div>
+        </article>
+    </template>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>
