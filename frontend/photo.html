@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фото — FitZone</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/lightbox.css">
+</head>
+<body data-page="gallery">
+    <div data-include="header"></div>
+
+    <main>
+        <div class="container" id="flash"></div>
+
+        <section class="section">
+            <div class="container" id="photo">
+                <p class="loading">Загрузка…</p>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer"></div>
+
+    <template id="photo-view">
+        <div class="photo">
+            <img data-field="image" data-lightbox alt="">
+            <div class="photo__info">
+                <span class="badge" data-field="category"></span>
+                <h1 class="mt-32" data-field="title"></h1>
+                <p data-field="description"></p>
+                <p class="gallery__meta" data-field="meta"></p>
+                <div class="hero__buttons">
+                    <a href="gallery.html" class="btn btn--outline">&larr; В галерею</a>
+                    <button type="button" class="btn btn--primary" data-delete hidden>Удалить</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/lightbox.js"></script>
+    <script type="module" src="js/pages/photo.js"></script>
+</body>
+</html>

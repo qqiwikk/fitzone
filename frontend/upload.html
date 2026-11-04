@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить фото — FitZone</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="gallery">
+    <div data-include="header"></div>
+
+    <main>
+        <div class="container" id="flash"></div>
+
+        <section class="section">
+            <div class="container">
+                <div class="form-card form-card--narrow">
+                    <h2>Добавить фото</h2>
+                    <p class="form-card__hint">JPG, PNG или WEBP до 4 МБ.</p>
+
+                    <form id="upload-form" novalidate>
+                        <div class="field">
+                            <label for="category" class="field__label">Категория</label>
+                            <select id="category" name="category" class="field__input">
+                                <option value="">— выберите —</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="title" class="field__label">Название</label>
+                            <input id="title" name="title" type="text" class="field__input" maxlength="120">
+                        </div>
+
+                        <div class="field">
+                            <label for="description" class="field__label">Описание (необязательно)</label>
+                            <textarea id="description" name="description" class="field__input" maxlength="1000"></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="image" class="field__label">Изображение</label>
+                            <input id="image" name="image" type="file" class="field__input" accept="image/jpeg,image/png,image/webp">
+                        </div>
+
+                        <img id="preview" alt="Предпросмотр" hidden style="border-radius: 12px; margin-bottom: 18px;">
+
+                        <button type="submit" class="btn btn--primary btn--block">Загрузить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer"></div>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/pages/upload.js"></script>
+</body>
+</html>

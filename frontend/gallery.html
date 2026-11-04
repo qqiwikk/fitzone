@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея — FitZone</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/lightbox.css">
+</head>
+<body data-page="gallery">
+    <div data-include="header"></div>
+
+    <main>
+        <div class="container" id="flash"></div>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Галерея</h1>
+                <p>Залы, тренировки и события клуба. Нажмите на фото, чтобы увеличить.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="gallery-toolbar">
+                    <nav class="filters" id="filters" aria-label="Категории"></nav>
+                    <a href="upload.html" class="btn btn--primary btn--sm" data-auth="user" hidden>+ Добавить фото</a>
+                    <p data-auth="guest"><a href="login.html" class="badge">Войдите</a>, чтобы добавить своё фото</p>
+                </div>
+
+                <div class="gallery" id="photos"></div>
+                <p class="section__subtitle mt-32" id="summary"></p>
+                <div id="pagination"></div>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer"></div>
+
+    <template id="photo-card">
+        <article class="gallery__item">
+            <img class="gallery__image" data-field="image" data-lightbox alt="" loading="lazy">
+            <div class="gallery__body">
+                <h3><a data-field="link"><span data-field="title"></span></a></h3>
+                <span class="gallery__meta" data-field="meta"></span>
+            </div>
+        </article>
+    </template>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/lightbox.js"></script>
+    <script type="module" src="js/pages/gallery.js"></script>
+</body>
+</html>
