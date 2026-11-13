@@ -13,6 +13,7 @@ async function loadProfile() {
     document.getElementById('profile-name').textContent = user.name;
     document.getElementById('profile-email').textContent = user.email;
     document.getElementById('profile-since').textContent = `В клубе с ${formatDate(user.created_at)}`;
+    document.getElementById('admin-link').hidden = !user.is_admin;
 }
 
 async function loadMessages(page = 1) {

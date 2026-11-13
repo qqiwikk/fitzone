@@ -309,3 +309,13 @@ textarea.field__input {
     color: var(--muted);
     padding: 40px 0;
 }
+
+.btn--danger {
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+.btn--danger:hover {
+    background: var(--error-text);
+    color: #fff;
+}
