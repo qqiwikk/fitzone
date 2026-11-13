@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $user = User::factory()->create([
+        $user = User::factory()->admin()->create([
             'name' => 'Тестовый пользователь',
             'email' => 'test@example.com',
         ]);

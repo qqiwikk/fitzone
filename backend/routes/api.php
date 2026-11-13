@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\MaintextController;
@@ -38,6 +39,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/photos/{photo}', [PhotoController::class, 'destroy'])
         ->whereNumber('photo')
         ->name('photos.destroy');
+
+    Route::middleware('admin')->controller(AdminController::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/stats', 'stats')->name('stats');
+        Route::get('/feedback', 'feedback')->name('feedback.index');
+        Route::patch('/feedback/{message}', 'updateFeedback')->whereNumber('message')->name('feedback.update');
+        Route::delete('/feedback/{message}', 'destroyFeedback')->whereNumber('message')->name('feedback.destroy');
+        Route::get('/photos', 'photos')->name('photos.index');
+        Route::delete('/photos/{photo}', 'destroyPhoto')->whereNumber('photo')->name('photos.destroy');
+    });
 });
 
 Route::fallback(fn () => response()->json(['message' => 'Маршрут не найден.'], 404));

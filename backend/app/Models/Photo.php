@@ -39,6 +39,15 @@ class Photo extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function deleteWithImage(): void
+    {
+        if (! str_starts_with($this->image_path, 'images/')) {
+            Storage::disk('public')->delete($this->image_path);
+        }
+
+        $this->delete();
+    }
+
     protected function url(): Attribute
     {
         return Attribute::get(fn (): string => str_starts_with($this->image_path, 'images/')

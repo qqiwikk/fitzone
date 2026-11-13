@@ -9,7 +9,6 @@ use App\Models\Photo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Storage;
 
 class PhotoController extends Controller
 {
@@ -60,11 +59,7 @@ class PhotoController extends Controller
     {
         abort_unless($photo->user_id === $request->user()->id, 403, 'Удалить можно только своё фото.');
 
-        if (! str_starts_with($photo->image_path, 'images/')) {
-            Storage::disk('public')->delete($photo->image_path);
-        }
-
-        $photo->delete();
+        $photo->deleteWithImage();
 
         return response()->json(['message' => 'Фото удалено.']);
     }
