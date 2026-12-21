@@ -24,15 +24,15 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-        $exceptions->render(fn (AuthenticationException $e) => response()->json(
-            ['message' => 'Требуется вход в аккаунт.'], 401,
-        ));
+        $exceptions->render(fn (AuthenticationException $e, Request $request) => $request->is('api/*')
+            ? response()->json(['message' => 'Требуется вход в аккаунт.'], 401)
+            : null);
 
         $exceptions->render(fn (NotFoundHttpException $e, Request $request) => $request->is('api/*')
             ? response()->json(['message' => 'Запись не найдена.'], 404)
             : null);
 
-        $exceptions->render(fn (ThrottleRequestsException $e) => response()->json(
-            ['message' => 'Слишком много запросов. Попробуйте через минуту.'], 429, $e->getHeaders(),
-        ));
+        $exceptions->render(fn (ThrottleRequestsException $e, Request $request) => $request->is('api/*')
+            ? response()->json(['message' => 'Слишком много запросов. Попробуйте через минуту.'], 429, $e->getHeaders())
+            : null);
     })->create();
