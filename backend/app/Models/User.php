@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,5 +34,24 @@ class User extends Authenticatable
     public function feedbackMessages(): HasMany
     {
         return $this->hasMany(FeedbackMessage::class);
+    }
+
+    public function memberships(): HasMany
+    {
+        return $this->hasMany(Membership::class);
+    }
+
+    public function pendingMembership(): ?Membership
+    {
+        return $this->memberships()->where('status', Membership::PENDING)->notFinished()->first();
+    }
+
+    public function nextMembershipStart(): CarbonImmutable
+    {
+        $lastEnd = $this->memberships()->notFinished()->max('ends_on');
+
+        return $lastEnd
+            ? CarbonImmutable::parse($lastEnd)->addDay()->max(today()->toImmutable())
+            : today()->toImmutable();
     }
 }

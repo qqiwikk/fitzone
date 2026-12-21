@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(PhotoSeeder::class);
+        $this->call([PlanSeeder::class, PhotoSeeder::class]);
 
         FeedbackMessage::factory(3)->create();
         FeedbackMessage::factory(2)->for($user)->create([
