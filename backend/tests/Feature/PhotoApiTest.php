@@ -76,10 +76,24 @@ class PhotoApiTest extends TestCase
         $this->postJson('/api/photos')->assertUnauthorized();
     }
 
-    public function test_user_can_upload_photo(): void
+    public function test_regular_user_cannot_upload_photo(): void
     {
         Storage::fake('public');
-        $user = User::factory()->create();
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->postJson('/api/photos', [
+            'category' => 'gym',
+            'title' => 'Мой зал',
+            'image' => UploadedFile::fake()->image('gym.jpg'),
+        ])->assertForbidden();
+
+        $this->assertDatabaseCount('photos', 0);
+    }
+
+    public function test_admin_can_upload_photo(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->admin()->create();
         Sanctum::actingAs($user);
 
         $response = $this->postJson('/api/photos', [
@@ -96,7 +110,7 @@ class PhotoApiTest extends TestCase
     public function test_upload_rejects_non_image_files(): void
     {
         Storage::fake('public');
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->admin()->create());
 
         $this->postJson('/api/photos', [
             'category' => 'gym',

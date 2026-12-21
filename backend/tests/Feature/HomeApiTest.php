@@ -10,11 +10,11 @@ class HomeApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_root_describes_api(): void
+    public function test_api_root_describes_api(): void
     {
-        $this->getJson('/')
+        $this->getJson('/api')
             ->assertOk()
-            ->assertJsonStructure(['name', 'api', 'frontend']);
+            ->assertJsonStructure(['name', 'api', 'site', 'frontend']);
     }
 
     public function test_home_returns_three_latest_photos(): void
