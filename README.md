@@ -56,7 +56,13 @@ herd link fitzone-api
 | http://fitzone-site.test/admin | админ-панель |
 | http://fitzone-api.test/api | REST API |
 
-Администратор: `test@example.com` / `password`
+## Доступы
+
+| Что | Логин | Пароль |
+|---|---|---|
+| Администратор | `test@example.com` | `password` |
+| Обычный пользователь | регистрация на `/register` | свой |
+| База данных SQLite, `backend/database/database.sqlite` | не нужен | не нужен |
 
 ## Тесты
 
